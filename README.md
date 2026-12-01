@@ -14,6 +14,17 @@ Current version: **3.1.0 (build 14)** · [Changelog](CHANGELOG.md)
 
 ---
 
+<!-- watch-it-play:start -->
+## See it in action
+
+A narrated tour of Mail Summary (Nova's AI voice; all data on screen is synthetic sample data).
+
+**[Mail Summary: a local-AI inbox dashboard for Apple Mail](https://www.youtube.com/watch?v=ekzLwZoF7O8)**
+
+<a href="https://www.youtube.com/watch?v=ekzLwZoF7O8"><img src="https://img.youtube.com/vi/ekzLwZoF7O8/hqdefault.jpg" width="640" alt="Mail Summary: a local-AI inbox dashboard for Apple Mail"></a>
+
+<!-- watch-it-play:end -->
+
 ## Features
 
 ### In the app today
@@ -21,6 +32,7 @@ Current version: **3.1.0 (build 14)** · [Changelog](CHANGELOG.md)
 | Feature | What it does |
 |---|---|
 | **Inbox dashboard** | Scans Apple Mail (AppleScript, read-only metadata first, bodies loaded on demand) and shows unread, today, high-priority and action-item counts, grouped by category. |
+| **Demo mode** | Launch with `MAILSUMMARY_DEMO=1` (e.g. `open --env MAILSUMMARY_DEMO=1 -a "Mail Summary"`) to run on a synthetic example.com inbox: Mail.app is never read or changed. Used for the demo video and screenshots. |
 | **Categorization** | Every message is filed as Bills, Orders, Work, Personal, Marketing, Newsletters, Social, Spam or Other. AI reads the content; the built-in path uses subject/sender keywords. |
 | **Priority scoring** | 1–10 importance per message (deadlines, payments, meetings, urgency). AI or rule-based. |
 | **Mailbox summary** | A 2–3 sentence "what needs attention" card, labelled with where it came from (`AI · Ollama (qwen3:8b)` or `Built-in`). |

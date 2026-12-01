@@ -205,6 +205,7 @@ class EmailActionManager {
 
     /// Execute AppleScript with timeout protection (same pattern as MailParser)
     private func executeAppleScript(_ script: String, timeout: TimeInterval) async -> String {
+        if MailParser.isDemoMode { return "ERROR: demo mode does not change Mail.app" }
         return await withCheckedContinuation { continuation in
             Task.detached {
                 let process = Process()
