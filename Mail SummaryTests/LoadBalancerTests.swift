@@ -28,7 +28,7 @@ final class LoadBalancerTests: XCTestCase {
         XCTAssertEqual(NovaAIBackend.novaGateway.rawValue, "novagateway")
         XCTAssertEqual(NovaAIBackend.novaGateway.defaultURL, "http://127.0.0.1:18792")
         XCTAssertFalse(NovaAIBackend.novaGateway.symbolName.isEmpty)
-        XCTAssertEqual(NovaAIBackend.allCases.count, 9)
+        XCTAssertGreaterThanOrEqual(NovaAIBackend.allCases.count, 9)  // the kit may add providers
     }
 
     func testLegacyBackendNamesMap() {
@@ -41,7 +41,10 @@ final class LoadBalancerTests: XCTestCase {
     func testAutoChainIsLocalFirstThenCloud() {
         let chain = engine(NovaAISettings()).chain()
         XCTAssertEqual(chain.first, .ollama)
-        XCTAssertEqual(Array(chain.suffix(2)), [.openRouter, .openAI])
+        // Every keyless (local) backend comes before every keyed (cloud) one, however many the kit adds.
+        let firstCloud = chain.firstIndex(where: \.requiresKey)!
+        XCTAssertTrue(chain[firstCloud...].allSatisfy(\.requiresKey))
+        XCTAssertTrue(chain.contains(.openRouter) && chain.contains(.openAI))
         XCTAssertLessThan(chain.firstIndex(of: .novaGateway)!, chain.firstIndex(of: .openRouter)!)
     }
 
